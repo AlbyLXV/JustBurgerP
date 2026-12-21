@@ -1,0 +1,473 @@
+<!doctype html> 
+<html> 
+<head> 
+	<meta charset="utf-8" />
+	<!-- Viewport: indispensabile perché il layout si adatti a tablet e smartphone -->
+	<meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+	<title>Just Burger</title>
+	<!-- Bootstrap (da CDN): stili di base già pronti; le regole in <style> li personalizzano -->
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+	<style>
+		h1 {
+				text-align: left;
+				padding-left: 40px;
+				padding-top: 20px;
+				color: beige;
+			}
+			
+			.inizio {
+				text-align: left;
+				padding-left: 40px;
+				color: beige;
+				font-size: 20px;
+			}
+			/* BARRA IN ALTO: logo e menu affiancati (flexbox) */
+			.testa {
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				padding: 10px 20px;
+				
+			}
+			
+			body {		background-image: url("sfondopan.jpeg");
+			}
+			
+			/* RIQUADRO SLOGAN: semitrasparente e sfocato sopra la foto (il colore finale è ridefinito più in basso) */
+			.presentazione {
+				background-color: rgba(255, 255, 255, 0.1);
+				width: 35%;
+				height: 180px;
+				margin-left: 35px;
+				backdrop-filter: blur(2px);
+				border-radius: 100px;
+			}
+			.logo {
+				width: 160px;
+			}
+			
+			.testa ul {
+				display: flex;
+				gap: 20px;
+				list-style: none;
+				margin: 15px;
+				padding: 15px;
+				font-size: 18px;
+				font-weight: bold;
+			}
+			
+			/* Ogni voce del menu è una 'pillola' beige */
+			.testa li {
+			border: 6px solid beige;
+			border-radius: 100px;
+			background-color: beige;
+			}
+			
+			a {
+				text-decoration: none;
+				color: black;
+			}
+			
+			.testa select {
+				border: none;
+				background-color: beige;
+				font-size: 18px;
+				font-weight: bold;
+			}
+			
+			/* CONTENITORE PRINCIPALE: flexbox con flex-wrap, così le sezioni successive vanno a capo sotto foto e testo */
+			.container {
+				width: 100%;
+				display: flex;
+				flex-wrap: wrap;
+				justify-content: flex-start;
+				background-color: white;
+				gap: 20px;
+				margin-top: 200px;
+			}
+			
+			/* Foto e testo 'Chi siamo' affiancati, metà spazio ciascuno */
+			.container .entrata {
+				width: auto;
+				flex: 1;
+				max-width: 50%;
+			}
+			
+			.container .entrata img {
+				width: 100%;
+				height: auto;
+				display: block;
+				padding-top: 30px;
+			}
+			
+			.container .testo1 {
+				width: auto;
+				max-width: 50%;
+				margin: 0;
+				padding-top: 40px;
+				font-size: 20px;
+				display: block;
+				flex: 1;
+			}
+			
+			.testo1 p {
+				width: 100%;
+				margin-top: 30px;
+			}
+			
+			.testo1 h2 {
+				font-size: 60px;
+				font-weight: bold;
+				margin-top: 30px;
+			}
+			
+			.testo1 .etichetta {
+				font-family: Georgia;
+				font-weight: 400;
+				font-size: 18px;
+				color: gray;
+				margin: 0;
+			}
+			
+			.testo1 .etichetta span {
+				background-color: red;
+				display: inline-block;
+				font-weight: bold;
+				width: 60px;
+				height: 6px;
+				margin-right: 10px;
+				vertical-align: middle;
+			}
+			
+			.riga-bottone {
+				display: flex;
+				align-items: center;
+				gap: 20px;
+				margin-top: 50px;
+				width: 100%;
+			}
+			
+			.btn-chi-siamo {
+				display: inline-block;
+				background-color: #2530be;
+				color: white;
+				padding: 14px 28px;
+				border-radius: 30px;
+				text-decoration: none;
+				font-weight: bold;
+				font-size: 15px;
+				min-width: 230px;
+				text-align: center;
+			}
+			
+			.social {
+				display: flex;
+				gap: 15px;
+				align-items: center;
+			}
+			
+			.social img {
+				width: 30px;
+				height: 30px;
+			}
+			
+			/* Linea tratteggiata che separa le sezioni (flex-basis 100% = riga intera) */
+			.riga-puntini {
+				width: 100%;
+				flex-basis: 100%;
+				border-top: 2px dotted gray;
+				margin: 40px 0; 
+			}
+			
+			/* BOX ORDINA ONLINE: foto di sfondo con un velo scuro sopra, per leggere il testo bianco. Nota: in url() manca l'estensione del file */
+			.ordina {
+				width: 100%;
+				margin-top: 20px;
+				flex-basis: 100%;
+				padding-bottom: 60px;
+				background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url("sfondoordina");
+				background-size: cover;
+				background-position: center;
+				border-radius: 20px;
+				padding: 40px;
+				margin: 40px auto;
+				max-width: 900px;
+				text-align: center;
+				color: white;
+			}
+			
+			.ordina .btn-chi-siamo {
+				display: inline-block;
+				margin-top: 20px;
+			}
+			
+			.ordina .riga-bottone {
+				display: flex;
+				justify-content: center;
+				text-align: center;
+				width: 100%;
+			}
+			
+			.etichetta2 {
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				gap: 10px;
+				letter-spacing: 2px;
+				font-weight: bold;
+				text-align: center;
+			}
+			
+			.etichetta2 span {
+				display: inline-block;
+				width: 35px;
+				height: 4px;
+				background-color: red;
+				border-radius: 2px;
+			}
+			
+			.perche {
+		    text-align: center;
+		    padding: 60px 20px;
+		    max-width: 1100px;
+		    margin: 0 auto;
+		}
+
+		.perche h2 {
+		    font-size: 38px;
+		    margin: 10px 0;
+		}
+
+		.etichetta-perche {
+		    letter-spacing: 2px;
+		    font-weight: bold;
+		    color: #e63946;
+		}
+
+		.sottotitolo {
+		    color: #666;
+		    margin-bottom: 40px;
+		}
+
+		/* Griglia delle schede 'Perché': vanno a capo da sole quando lo spazio non basta */
+		.griglia-perche {
+		    display: flex;
+		    flex-wrap: wrap;
+		    gap: 30px;
+		    justify-content: center;
+		    text-align: left;
+		}
+
+		.card {
+		    flex: 1;
+		    min-width: 280px;
+		    max-width: 320px;
+		    background: white;
+		    padding: 20px;
+		    border-radius: 15px;
+		}
+
+		.icona {
+		    font-size: 45px;
+		    margin-bottom: 10px;
+		}
+
+		.card h3 {
+		    font-size: 22px;
+		    margin-bottom: 10px;
+		}
+
+		.card p {
+		    color: #555;
+		    line-height: 1.5;
+		}
+	
+		/* RESPONSIVE: sotto i 1399px le voci vanno a capo, sotto i 1024px il logo va sopra, sotto i 600px tutto è più piccolo */
+		/* Menu di navigazione */
+		@media (max-width: 1399px) {
+			.testa ul { flex-wrap: wrap; justify-content: center; gap: 12px; }
+		}
+		@media (max-width: 1024px) {
+			.testa { flex-direction: column; }
+			.testa ul { margin: 10px 0 0; padding: 0; font-size: 16px; }
+			.testa select { font-size: 16px; }
+		}
+		@media (max-width: 600px) {
+			.testa { padding: 10px; }
+			.logo { width: 120px; }
+			.testa ul { gap: 8px; font-size: 14px; }
+			.testa li { border-width: 4px; }
+			.testa select { font-size: 14px; max-width: 160px; }
+		}
+
+		/* Tablet */
+		@media (max-width: 1024px) {
+			/* Qui si adattano le sezioni della Home: su smartphone foto e testo vanno uno sotto l'altro */
+			.presentazione { width: auto; height: auto; margin: 0 35px; padding-bottom: 10px; }
+			.container { margin-top: 80px; }
+			.container .testo1 { padding-right: 15px; font-size: 18px; }
+			.testo1 h2 { font-size: 40px; }
+			.riga-bottone { flex-wrap: wrap; }
+		}
+		/* Smartphone */
+		@media (max-width: 600px) {
+			h1 { font-size: 30px; padding-left: 20px; }
+			.inizio { font-size: 17px; padding: 0 20px; }
+			.presentazione { margin: 0 12px; border-radius: 40px; }
+			.container { flex-direction: column; margin-top: 40px; }
+			.container .entrata, .container .testo1 { flex: none; max-width: 100%; width: 100%; }
+			.container .testo1 { padding: 0 20px 20px; }
+			.testo1 h2 { font-size: 34px; }
+			.riga-puntini { margin: 25px 0; }
+			.ordina { width: auto; margin: 25px 12px; padding: 25px 20px; }
+			.perche { padding: 35px 15px; }
+			.perche h2 { font-size: 28px; }
+			.card { min-width: 0; max-width: 100%; flex-basis: 100%; }
+		}
+	
+		/* Sfondo: un'unica immagine a tutto schermo */
+		/* SFONDO: un'unica immagine fissa a tutto schermo. Eredita la foto impostata sul body e sta dietro a tutto (z-index: -1) */
+		body::before {
+			content: "";
+			position: fixed;
+			top: 0;
+			left: 0;
+			width: 100%;
+			height: 100vh;
+			height: 100lvh;
+			z-index: -1;
+			background-image: inherit;
+			background-size: cover;
+			background-position: center;
+			background-repeat: no-repeat;
+		}
+	
+		/* La sezione "Perché" resta dentro il riquadro principale */
+		.container .perche { width: 100%; }
+	
+		/* Riquadro dello slogan */
+		/* Per scurire o schiarire il riquadro cambia l'ultimo valore (0 = trasparente, 1 = nero) */
+		.presentazione { background-color: rgba(0, 0, 0, 0.25); }
+	
+		/* Riquadro principale color crema, come il logo */
+		/* Queste regole vengono dopo e quindi sostituiscono il bianco impostato sopra */
+		.container { background-color: #fcf5e4; }
+		.container .card { background-color: #fffcf3; border-color: #eadfbf; }
+	</style>
+</head>
+<body> 
+ <!-- BARRA DI NAVIGAZIONE: uguale nelle pagine del sito, se la modifichi aggiornala ovunque -->
+ <div class ="testa">
+ 	<img src="logokawaii.png" class="logo" alt="Logo Just Burger">
+ 	<nav>
+ 	<ul>
+ 		<li><a href="justBurger.html">Home</a></li>
+ 		<li><a href="chiSiamo.html">Chi siamo</a></li>
+ 		<!-- Menu a tendina: per ora solo dimostrativi, scegliendo una città non succede nulla -->
+ 		<li><select>
+ 			<option value="#" selected disabled hidden>Location</option>
+ 			<option value="#">Milano</option>
+ 			<option value="#">Torino</option>
+ 			<option value="#">Napoli</option>
+ 			<option value="#">Bari</option>
+ 		</select></li>
+ 		<li><select>
+ 			<option value="#" selected disabled hidden>Nuove aperture</option>
+ 			<option value="#">Bologna</option>
+ 			<option value="#">Genova</option>
+ 			<option value="#">Verona</option>
+ 			<option value="#">Firenze</option>
+ 			<option value="#">Pesaro</option>
+ 		</select></li>
+ 		<!-- I link con href="#" sono segnaposto: le pagine non esistono ancora -->
+ 		<li><a href="#">Novità</a></li>
+ 		<li><a href="menu.html">Menù</a></li>
+ 		<li><a href="#">Promo</a></li>
+ 		<li><a href="#">Ordina Online</a></li>
+ 		<li><a href="#">Contatti</a></li>
+ 		<li><a href="lavoraConNoi.html">Lavora con noi</a></li>
+ 	</ul>
+ 	</nav>	
+ </div>
+ <!-- SLOGAN -->
+ <div class="presentazione">
+        <h1>Mordi la natura,<br /> Gusta la differenza!</h1>
+        <p class="inizio">Hamburger con prodotti italiani DOC e DOP a km 0.</p>
+  </div>
+		<!-- INIZIO contenitore principale: comprende Chi siamo, Ordina Online e Perché -->
+		<div class="container">
+			<div class="entrata">
+				<img src="entratajustburger.jpeg" alt="Entrata Just Burger" />
+			</div>
+			<div class="testo1">
+				<p class="etichetta"><span></span>Chi siamo</p>
+				<h2>UN GUSTO, <br />
+				 UN MOMENTO, <br />
+				 JUST BURGER</h2>
+				<p>Da Just Burger, <br /> la passione per il buon cibo incontra il gusto autentico! Utilizziamo ingredienti di qualità per creare hamburger irresistibili, preparati con cura e tanta passione.</p>
+				<div class="riga-bottone">
+				<a href="chiSiamo.html" class="btn-chi-siamo">SCOPRI CHI SIAMO</a>
+			<div class="social">
+				<a href="https://www.facebook.com/profile.php?id=61597221885734"><img src="facebook.png" alt="Facebook"></a>
+				<a href="https://www.instagram.com/just.burger2026/"><img src="instagram.png" alt="Instagram"></a>
+			</div>
+		</div>
+	</div>
+		<!-- Separatore -->
+		<div class="riga-puntini"></div>
+			<!-- SEZIONE ORDINA ONLINE (il pulsante non è ancora collegato) -->
+			<div class="ordina">
+				<p class="etichetta2"><span></span>ORDINA ONLINE</p>
+					<h2>Ordina il tuo burger preferito!</h2>
+					<p>Scegli il tuo burger e ordinalo in pochi click</p>
+				<div class="riga-bottone">
+					<a href="#" class="btn-chi-siamo">ORDINA ORA</a>
+				</div>
+			</div>
+			<!-- SEZIONE PERCHÉ: sei schede, per aggiungerne una copia un blocco .card -->
+			<div class="perche">
+	    <p class="etichetta-perche">JUST BURGER</p>
+	    <h2>Perché tutti amano Just Burger</h2>
+	    <p class="sottotitolo">Ha perso il fast. È rimasto solo il food.</p>
+
+	    <div class="griglia-perche">
+	        <div class="card">
+	            <div class="icona">🍔</div>
+	            <h3>Pane artigianale</h3>
+	            <p>Pane morbido a lievitazione naturale, preparato ogni giorno con ingredienti freschi e genuini.</p>
+	        </div>
+
+	        <div class="card">
+	            <div class="icona">🥬</div>
+	            <h3>Ingredienti di prima scelta</h3>
+	            <p>Scegliamo solo gli ingredienti migliori per un'esperienza nel gusto sempre ricca e costante.</p>
+	        </div>
+
+	        <div class="card">
+	            <div class="icona">👨‍🍳</div>
+	            <h3>Menù ricco</h3>
+	            <p>Non solo burger: Antipasti, BBQ, Hot dog, Insalate, Torte.</p>
+	        </div>
+
+	        <div class="card">
+	            <div class="icona">🌱</div>
+	            <h3>Vegan Burger</h3>
+	            <p>Anche chi ama il vegetale trova il suo burger preferito, senza rinunciare al sapore.</p>
+	        </div>
+
+	        <div class="card">
+	            <div class="icona">🌾</div>
+	            <h3>Gluten free burger</h3>
+	            <p>Pane senza glutine per tutti, perché nessuno deve rinunciare a un buon burger.</p>
+	        </div>
+
+	        <div class="card">
+	            <div class="icona">🐾</div>
+	            <h3>Pet-friendly</h3>
+	            <p>I tuoi amici a 4 zampe sono i benvenuti, da noi stanno come a casa.</p>
+	        </div>
+	    </div>
+	</div>
+		</div> <!-- fine .container -->
+</body>
+</html>

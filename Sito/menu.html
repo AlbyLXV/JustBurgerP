@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="it">
+<head>
+	<meta charset="utf-8" />
+	<!-- Viewport: indispensabile perché il layout si adatti a tablet e smartphone -->
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Menù - Just Burger</title>
+	<!-- Bootstrap (da CDN): stili di base già pronti; le regole in <style> li personalizzano -->
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+	<style>
+	body {
+		background-image: url("sfondopan.jpeg");
+	}
+
+	/* BARRA IN ALTO: logo e menu affiancati (flexbox) */
+	.testa {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		padding: 10px 20px;
+	}
+
+	.logo {
+		width: 160px;
+	}
+
+	.testa ul {
+		display: flex;
+		gap: 20px;
+		list-style: none;
+		margin: 15px;
+		padding: 15px;
+		font-size: 18px;
+		font-weight: bold;
+	}
+
+	/* Ogni voce del menu è una 'pillola' beige */
+	.testa li {
+		border: 6px solid beige;
+		border-radius: 100px;
+		background-color: beige;
+	}
+
+	a {
+		text-decoration: none;
+		color: black;
+	}
+
+	.testa select {
+		border: none;
+		background-color: beige;
+		font-size: 18px;
+		font-weight: bold;
+	}
+
+		/* LIBRETTO: le due pagine del menu affiancate */
+		.libro {
+			display: flex;
+			max-width: 1150px;
+			margin: 30px auto 50px;
+			font-family: Georgia, "Times New Roman", serif;
+			color: #3b2f20;
+			box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55);
+		}
+
+		/* Foglio di carta */
+		/* Effetto carta: colore crema più due gradienti (grana e bordi scuriti) */
+		.pagina {
+			flex: 1;
+			padding: 22px;
+			background-color: #f6eed8;
+			background-image:
+				radial-gradient(rgba(120, 90, 40, 0.09) 1px, transparent 1px),
+				radial-gradient(ellipse at center, transparent 60%, rgba(150, 110, 50, 0.18));
+			background-size: 5px 5px, 100% 100%;
+		}
+
+		/* Piega centrale */
+		.pagina:first-child { box-shadow: inset -30px 0 35px -25px rgba(80, 55, 20, 0.45); }
+		.pagina:last-child { box-shadow: inset 30px 0 35px -25px rgba(80, 55, 20, 0.45); }
+
+		/* Cornice doppia */
+		/* Cornice doppia interna a ogni pagina */
+		.cornice {
+			display: flex;
+			flex-direction: column;
+			height: 100%;
+			padding: 30px 35px;
+			border: 4px double #8a6d3b;
+		}
+
+		.intestazione { text-align: center; }
+		.intestazione img { width: 110px; }
+
+		.intestazione h1 {
+			margin: 10px 0 5px;
+			font-size: 44px;
+			letter-spacing: 6px;
+			text-transform: uppercase;
+		}
+
+		.intestazione p { margin: 0; font-style: italic; color: #75603f; }
+
+		.pagina h2 {
+			display: flex;
+			align-items: center;
+			gap: 12px;
+			margin: 30px 0 18px;
+			font-size: 22px;
+			letter-spacing: 3px;
+			text-align: center;
+			color: #8b2e1f;
+		}
+
+		.pagina h2::before, .pagina h2::after {
+			content: "";
+			flex: 1;
+			border-top: 1px solid #8a6d3b;
+		}
+
+		.piatto { margin-bottom: 14px; }
+
+		.riga { display: flex; align-items: baseline; gap: 8px; }
+
+		.riga h3 { margin: 0; font-size: 19px; font-weight: bold; }
+
+		/* Puntini tra nome e prezzo: flex: 1 li fa occupare tutto lo spazio libero */
+		.puntini {
+			flex: 1;
+			min-width: 20px;
+			border-bottom: 2px dotted #8a6d3b;
+		}
+
+		.prezzo { font-weight: bold; white-space: nowrap; }
+
+		.piatto p {
+			margin: 2px 0 0;
+			font-size: 15px;
+			font-style: italic;
+			color: #75603f;
+		}
+
+		.tag {
+			padding: 1px 6px;
+			border: 1px solid #354b35;
+			border-radius: 4px;
+			font-size: 11px;
+			color: #354b35;
+			vertical-align: middle;
+			white-space: nowrap;
+		}
+
+		.nota {
+			margin-top: auto;
+			padding-top: 25px;
+			text-align: center;
+			font-size: 14px;
+			font-style: italic;
+			color: #75603f;
+		}
+
+		.nota p { margin-bottom: 4px; }
+
+		/* Tablet e smartphone: un foglio sotto l'altro */
+		/* Sotto i 900px le due pagine vanno una sotto l'altra */
+		@media (max-width: 900px) {
+			.libro { flex-direction: column; margin: 20px 20px 35px; }
+			.pagina:first-child, .pagina:last-child { box-shadow: none; }
+		}
+
+		@media (max-width: 600px) {
+			.libro { margin: 12px 8px 25px; }
+			.pagina { padding: 10px; }
+			.cornice { padding: 20px 14px; }
+			.intestazione h1 { font-size: 28px; letter-spacing: 3px; }
+			.pagina h2 { font-size: 17px; letter-spacing: 1px; }
+			.riga h3 { font-size: 16px; }
+			.piatto p { font-size: 13px; }
+		}
+
+		/* RESPONSIVE: sotto i 1399px le voci vanno a capo, sotto i 1024px il logo va sopra, sotto i 600px tutto è più piccolo */
+		/* Menu di navigazione */
+		@media (max-width: 1399px) {
+			.testa ul { flex-wrap: wrap; justify-content: center; gap: 12px; }
+		}
+		@media (max-width: 1024px) {
+			.testa { flex-direction: column; }
+			.testa ul { margin: 10px 0 0; padding: 0; font-size: 16px; }
+			.testa select { font-size: 16px; }
+		}
+		@media (max-width: 600px) {
+			.testa { padding: 10px; }
+			.logo { width: 120px; }
+			.testa ul { gap: 8px; font-size: 14px; }
+			.testa li { border-width: 4px; }
+			.testa select { font-size: 14px; max-width: 160px; }
+		}
+
+		/* Sfondo: un'unica immagine a tutto schermo */
+		/* SFONDO: un'unica immagine fissa a tutto schermo. Eredita la foto impostata sul body e sta dietro a tutto (z-index: -1) */
+		body::before {
+			content: "";
+			position: fixed;
+			top: 0;
+			left: 0;
+			width: 100%;
+			height: 100vh;
+			height: 100lvh;
+			z-index: -1;
+			background-image: inherit;
+			background-size: cover;
+			background-position: center;
+			background-repeat: no-repeat;
+		}
+	</style>
+</head>
+<body>
+	<!-- BARRA DI NAVIGAZIONE: uguale nelle pagine del sito, se la modifichi aggiornala ovunque -->
+	<div class="testa">
+		<img src="logokawaii.png" class="logo" alt="Logo Just Burger">
+		<nav>
+		<ul>
+			<li><a href="justBurger.html">Home</a></li>
+			<li><a href="chiSiamo.html">Chi siamo</a></li>
+			<!-- Menu a tendina: per ora solo dimostrativi, scegliendo una città non succede nulla -->
+			<li><select>
+				<option value="#" selected disabled hidden>Location</option>
+				<option value="#">Milano</option>
+				<option value="#">Torino</option>
+				<option value="#">Napoli</option>
+				<option value="#">Bari</option>
+			</select></li>
+			<li><select>
+				<option value="#" selected disabled hidden>Nuove aperture</option>
+				<option value="#">Bologna</option>
+				<option value="#">Genova</option>
+				<option value="#">Verona</option>
+				<option value="#">Firenze</option>
+				<option value="#">Pesaro</option>
+			</select></li>
+			<!-- I link con href="#" sono segnaposto: le pagine non esistono ancora -->
+			<li><a href="#">Novità</a></li>
+			<li><a href="menu.html">Menù</a></li>
+			<li><a href="#">Promo</a></li>
+			<li><a href="#">Ordina Online</a></li>
+			<li><a href="#">Contatti</a></li>
+			<li><a href="lavoraConNoi.html">Lavora con noi</a></li>
+		</ul>
+		</nav>
+	</div>
+
+	<!-- MENU. Per aggiungere un piatto copia un blocco <div class="piatto"> e cambia nome, prezzo e descrizione -->
+	<main class="libro">
+		<!-- PAGINA SINISTRA: intestazione e burger -->
+		<div class="pagina">
+			<div class="cornice">
+				<div class="intestazione">
+					<img src="logokawaii.png" alt="Logo Just Burger">
+					<h1>Il nostro menù</h1>
+					<p>Il gusto autentico della tradizione italiana.</p>
+					<p>Ingredienti selezionati, qualità e passione.</p>
+				</div>
+
+			<section>
+				<h2>I NOSTRI BURGER</h2>
+				<div class="piatto">
+					<div class="riga"><h3>Just Classic <span class="tag">KM 0</span></h3><span class="puntini"></span><span class="prezzo">€ 9,90</span></div>
+					<p>Hamburger di manzo italiano, lattuga, pomodoro, cheddar e salsa Just Burger.</p>
+				</div>
+				<div class="piatto">
+					<div class="riga"><h3>Italiano DOP <span class="tag">DOP</span></h3><span class="puntini"></span><span class="prezzo">€ 12,90</span></div>
+					<p>Hamburger di manzo, mozzarella di bufala DOP, pomodoro fresco, basilico e pesto.</p>
+				</div>
+				<div class="piatto">
+					<div class="riga"><h3>Rustico</h3><span class="puntini"></span><span class="prezzo">€ 11,90</span></div>
+					<p>Hamburger di manzo, pecorino, cipolla caramellata, pancetta croccante e salsa BBQ.</p>
+				</div>
+				<div class="piatto">
+					<div class="riga"><h3>Truffle Burger</h3><span class="puntini"></span><span class="prezzo">€ 13,90</span></div>
+					<p>Hamburger di manzo, crema al tartufo, provola e funghi trifolati.</p>
+				</div>
+				<div class="piatto">
+					<div class="riga"><h3>Bosco d'Autunno</h3><span class="puntini"></span><span class="prezzo">€ 13,50</span></div>
+					<p>Hamburger di manzo, radicchio, scamorza, noci e fonduta di Parmigiano.</p>
+				</div>
+				<div class="piatto">
+					<div class="riga"><h3>La Parmigiana</h3><span class="puntini"></span><span class="prezzo">€ 12,90</span></div>
+					<p>Hamburger di manzo con parmigiana di melanzane e scaglie di Parmigiano.</p>
+				</div>
+			</section>
+			</div>
+		</div>
+
+		<div class="pagina">
+			<div class="cornice">
+			<section>
+				<h2>FRITTI E SFIZIOSITÀ</h2>
+				<div class="piatto">
+					<div class="riga"><h3>Patatine Classiche</h3><span class="puntini"></span><span class="prezzo">€ 3,50</span></div>
+					<p>Patatine fritte dorate e croccanti.</p>
+				</div>
+				<div class="piatto">
+					<div class="riga"><h3>Patatine Cheddar & Bacon</h3><span class="puntini"></span><span class="prezzo">€ 5,50</span></div>
+					<p>Patatine fritte con cheddar fuso e bacon croccante.</p>
+				</div>
+				<div class="piatto">
+					<div class="riga"><h3>Anelli di Cipolla</h3><span class="puntini"></span><span class="prezzo">€ 4,50</span></div>
+					<p>Anelli di cipolla in pastella croccante.</p>
+				</div>
+				<div class="piatto">
+					<div class="riga"><h3>Nuggets di Pollo</h3><span class="puntini"></span><span class="prezzo">€ 5,00</span></div>
+					<p>Bocconcini di pollo impanati e fritti.</p>
+				</div>
+			</section>
+
+			<section>
+				<h2>BEVANDE</h2>
+				<div class="piatto">
+					<div class="riga"><h3>Acqua Naturale / Frizzante</h3><span class="puntini"></span><span class="prezzo">€ 1,50</span></div>
+					<p>50 cl</p>
+				</div>
+				<div class="piatto">
+					<div class="riga"><h3>Coca-Cola / Fanta / Sprite</h3><span class="puntini"></span><span class="prezzo">€ 2,50</span></div>
+					<p>Lattina 33 cl</p>
+				</div>
+				<div class="piatto">
+					<div class="riga"><h3>Birra Artigianale</h3><span class="puntini"></span><span class="prezzo">€ 5,00</span></div>
+					<p>Selezione di birre italiane.</p>
+				</div>
+			</section>
+
+			<section>
+				<h2>DOLCI</h2>
+				<div class="piatto">
+					<div class="riga"><h3>Tiramisù della Casa</h3><span class="puntini"></span><span class="prezzo">€ 5,00</span></div>
+					<p>Preparato secondo la tradizione italiana.</p>
+				</div>
+				<div class="piatto">
+					<div class="riga"><h3>Cheesecake</h3><span class="puntini"></span><span class="prezzo">€ 5,50</span></div>
+					<p>Cheesecake cremosa con topping a scelta.</p>
+				</div>
+			</section>
+
+				<div class="nota">
+				<p>JUST BURGER – Mordi la natura, gusta la differenza!</p>
+				<p>Chiedi al personale informazioni su allergeni e ingredienti.</p>
+				<p>I prezzi e i prodotti sono proposte dimostrative.</p>
+				</div>
+			</div>
+		</div>
+	</main>
+</body>
+</html>

@@ -1,0 +1,300 @@
+<!doctype html>
+<html>
+<head>
+	<meta charset="utf-8" />
+	<!-- Viewport: indispensabile perché il layout si adatti a tablet e smartphone -->
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Lavora con noi - Just Burger</title>
+	<!-- Bootstrap (da CDN): stili di base già pronti; le regole in <style> li personalizzano -->
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+	<style>
+	body {
+		background-image: url("sfondopan.jpeg");
+	}
+
+	/* BARRA IN ALTO: logo e menu affiancati (flexbox) */
+	.testa {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		padding: 10px 20px;
+	}
+
+	.logo {
+		width: 160px;
+	}
+
+	.testa ul {
+		display: flex;
+		gap: 20px;
+		list-style: none;
+		margin: 15px;
+		padding: 15px;
+		font-size: 18px;
+		font-weight: bold;
+	}
+
+	/* Ogni voce del menu è una 'pillola' beige */
+	.testa li {
+		border: 6px solid beige;
+		border-radius: 100px;
+		background-color: beige;
+	}
+
+	a {
+		text-decoration: none;
+		color: black;
+	}
+
+	.testa select {
+		border: none;
+		background-color: beige;
+		font-size: 18px;
+		font-weight: bold;
+	}
+
+	/* Riquadro bianco con posizioni aperte e modulo */
+	.contenuto {
+		background-color: beige;
+		margin: 40px;
+		padding: 40px;
+		border-radius: 30px;
+		font-size: 20px;
+	}
+
+	.contenuto h2 {
+		font-size: 60px;
+		font-weight: bold;
+		margin-top: 20px;
+		margin-bottom: 30px;
+	}
+
+	.contenuto h3 {
+		font-weight: bold;
+		margin-top: 40px;
+	}
+
+	.etichetta {
+		font-family: Georgia;
+		font-size: 18px;
+		color: gray;
+		margin: 0;
+	}
+
+	.etichetta span {
+		background-color: red;
+		display: inline-block;
+		width: 60px;
+		height: 6px;
+		margin-right: 10px;
+		vertical-align: middle;
+	}
+
+	.modulo {
+		width: 60%;
+	}
+
+	.modulo input, .modulo select, .modulo textarea {
+		width: 100%;
+		padding: 10px;
+		margin-bottom: 20px;
+		border: 2px solid beige;
+		border-radius: 15px;
+	}
+
+	.bottone {
+		background-color: #2530be;
+		color: white;
+		padding: 14px 28px;
+		border: none;
+		border-radius: 30px;
+		font-weight: bold;
+		font-size: 15px;
+		min-width: 230px;
+	}
+	
+	/* Messaggio di conferma: nascosto (display: none) finché non si preme il pulsante */
+	.messaggio {
+		display: none;
+		text-align: center;
+		margin-top: 100px;
+		font-size: 22px;
+	}
+	
+	.messaggio img {
+		width: 250px;
+		margin-bottom: 30px;
+	}
+	
+	
+		/* RESPONSIVE: sotto i 1399px le voci vanno a capo, sotto i 1024px il logo va sopra, sotto i 600px tutto è più piccolo */
+		/* Menu di navigazione */
+		@media (max-width: 1399px) {
+			.testa ul { flex-wrap: wrap; justify-content: center; gap: 12px; }
+		}
+		@media (max-width: 1024px) {
+			.testa { flex-direction: column; }
+			.testa ul { margin: 10px 0 0; padding: 0; font-size: 16px; }
+			.testa select { font-size: 16px; }
+		}
+		@media (max-width: 600px) {
+			.testa { padding: 10px; }
+			.logo { width: 120px; }
+			.testa ul { gap: 8px; font-size: 14px; }
+			.testa li { border-width: 4px; }
+			.testa select { font-size: 14px; max-width: 160px; }
+		}
+
+		/* Tablet */
+		@media (max-width: 1024px) {
+			.contenuto { margin: 25px; padding: 30px; }
+			.contenuto h2 { font-size: 45px; }
+			.modulo { width: 100%; }
+		}
+		/* Smartphone */
+		@media (max-width: 600px) {
+			.contenuto { margin: 12px; padding: 20px; font-size: 17px; }
+			.contenuto h2 { font-size: 32px; }
+			.bottone { width: 100%; min-width: 0; }
+			.messaggio { margin-top: 50px; padding: 0 20px; font-size: 18px; }
+			.messaggio img { width: 180px; }
+		}
+		
+		/* SFONDO: un'unica immagine fissa a tutto schermo. Eredita la foto impostata sul body e sta dietro a tutto (z-index: -1) */
+		body::before {
+			content: "";
+			position: fixed;
+			top: 0;
+			left: 0;
+			width: 100%;
+			height: 100vh;
+			height: 100lvh;
+			z-index: -1;
+			background-image: inherit;
+			background-size: cover;
+			background-position: center;
+			background-repeat: no-repeat;
+		}
+	</style>
+</head>
+<body id="pagina">
+	<!-- BARRA DI NAVIGAZIONE: uguale nelle pagine del sito, se la modifichi aggiornala ovunque -->
+	<div class="testa" id="testa">
+		<img src="logokawaii.png" class="logo" alt="Logo Just Burger">
+		<nav>
+		<ul>
+			<li><a href="justBurger.html">Home</a></li>
+			<li><a href="chiSiamo.html">Chi siamo</a></li>
+			<!-- Menu a tendina: per ora solo dimostrativi, scegliendo una città non succede nulla -->
+			<li><select>
+				<option value="#" selected disabled hidden>Location</option>
+				<option value="#">Milano</option>
+				<option value="#">Torino</option>
+				<option value="#">Napoli</option>
+				<option value="#">Bari</option>
+			</select></li>
+			<li><select>
+				<option value="#" selected disabled hidden>Nuove aperture</option>
+				<option value="#">Bologna</option>
+				<option value="#">Genova</option>
+				<option value="#">Verona</option>
+				<option value="#">Firenze</option>
+				<option value="#">Pesaro</option>
+			</select></li>
+			<!-- I link con href="#" sono segnaposto: le pagine non esistono ancora -->
+			<li><a href="#">Novità</a></li>
+			<li><a href="menu.html">Menù</a></li>
+			<li><a href="#">Promo</a></li>
+			<li><a href="#">Ordina Online</a></li>
+			<li><a href="#">Contatti</a></li>
+			<li><a href="lavoraConNoi.html">Lavora con noi</a></li>
+		</ul>
+		</nav>
+	</div>
+
+	<!-- CONTENUTO della pagina -->
+	<div class="contenuto" id = "contenuto">
+		<p class="etichetta"><span></span>Lavora con noi</p>
+		<h2>ENTRA NELLA FAMIGLIA JUST BURGER</h2>
+
+		<p>Just Burger sta crescendo! Oltre ai locali di Milano, Torino, Napoli e Bari, nei prossimi due anni apriremo a Bologna, Genova, Verona, Firenze e Pesaro. Cerchiamo persone giovani, solari e appassionate di buon cibo, che vogliano crescere insieme a noi.</p>
+
+		<h3>Posizioni aperte</h3>
+		<ul>
+			<li>Cuoco / Aiuto cuoco</li>
+			<li>Addetto sala e cassa</li>
+			<li>Rider per le consegne a domicilio</li>
+			<li>Responsabile di locale</li>
+		</ul>
+
+		<h3>Cosa offriamo</h3>
+		<ul>
+			<li>Contratto regolare e orari flessibili</li>
+			<li>Formazione sui nostri prodotti DOC e DOP</li>
+			<li>Un ambiente giovane e dinamico</li>
+			<li>Possibilità di crescita nei nuovi locali</li>
+		</ul>
+
+		<h3>Invia la tua candidatura</h3>
+		<!-- MODULO DI CANDIDATURA: dimostrativo, i dati e il curriculum NON vengono inviati a nessuno -->
+		<form class="modulo" id="modulo">
+			<label>Nome e cognome</label>
+			<input type="text" placeholder="Il tuo nome e cognome">
+
+			<label>Email</label>
+			<input type="email" placeholder="La tua email">
+
+			<label>Telefono</label>
+			<input type="tel" placeholder="Il tuo numero">
+
+			<label>Città</label>
+			<select>
+				<option>Milano</option>
+				<option>Torino</option>
+				<option>Napoli</option>
+				<option>Bari</option>
+				<option>Bologna</option>
+				<option>Genova</option>
+				<option>Verona</option>
+				<option>Firenze</option>
+				<option>Pesaro</option>
+			</select>
+
+			<label>Posizione</label>
+			<select>
+				<option>Cuoco / Aiuto cuoco</option>
+				<option>Addetto sala e cassa</option>
+				<option>Rider</option>
+				<option>Responsabile di locale</option>
+			</select>
+
+			<label>Curriculum</label>
+			<input type="file">
+
+			<label>Parlaci di te</label>
+			<textarea rows="4" placeholder="Scrivi qualcosa su di te"></textarea>
+
+			<button type="button" class="bottone" onclick="invia()">INVIA CANDIDATURA</button>
+		</form>	
+	</div>
+		
+	<!-- SCHERMATA DI CONFERMA -->
+	<div class="messaggio" id="messaggio">
+		<img src="logokawaii.png" alt="Logo Just Burger">
+		<h2>COMPLIMENTI!</h2>
+		<p>Hai inoltrato con successo la tua candidatura presso Just Burger.<br />Ti contatteremo al più presto!</p>
+		<a href="justBurger.html" class="bottone-home">TORNA ALLA HOME</a>
+	</div>	
+	<script>
+		// Nasconde menu e modulo e mostra la conferma. Non controlla i campi e non spedisce nulla: per un invio vero serve un server
+		function invia() {
+			document.getElementById("testa").style.display= "none";
+			document.getElementById("contenuto").style.display = "none";
+			document.getElementById("messaggio").style.display = "block";
+			// Toglie la foto di sfondo (anche quella di body::before, che la eredita) e usa il beige
+			document.getElementById("pagina").style.backgroundImage ="none";
+			document.getElementById("pagina").style.backgroundColor ="beige";
+		}
+	</script>
+</body>
+</html>
